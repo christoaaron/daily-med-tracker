@@ -1,0 +1,18 @@
+name: Reset Medications Daily
+
+on:
+  schedule:
+    # Runs at 17:00 UTC every day, which is 00:00 GMT+7 (Midnight in Jakarta)
+    - cron: '0 17 * * *'
+  workflow_dispatch: # Allows manual triggering from the GitHub Actions tab
+
+jobs:
+  reset-meds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hit Vercel Reset API
+        run: |
+          curl -X POST ${{ secrets.VERCEL_API_URL }}/api/reset-meds \
+          -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+          -H "Content-Type: application/json" \
+          -w "\nHTTP Status: %{http_code}\n"
